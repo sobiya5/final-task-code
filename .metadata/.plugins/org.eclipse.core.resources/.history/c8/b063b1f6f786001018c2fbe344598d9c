@@ -1,0 +1,35 @@
+package com.sutherland.demo.repo;
+
+import com.sutherland.demo.model.FinalCodingTest;
+import org.springframework.stereotype.Repository;
+
+import java.util.*;
+
+@Repository
+public class FinalCodingTestRepository {
+
+    private List<FinalCodingTest> products = Arrays.asList(
+            new FinalCodingTest(101,"RedTape","Shoes",1500),
+            new FinalCodingTest(102,"AllenSolley","Shirts",1000),
+            new FinalCodingTest(103,"WoodLand","Shoes",2500),
+            new FinalCodingTest(104,"Oxemberg","Shirts",900),
+            new FinalCodingTest(105,"Arrow","Shirts",1100),
+            new FinalCodingTest(106,"Bata","Shoes",899),
+            new FinalCodingTest(107,"Raymond","Blazers",3000),
+            new FinalCodingTest(108,"ParkAvenue","Blazers",2500),
+            new FinalCodingTest(109,"PeterEngland","Shirts",1200),
+            new FinalCodingTest(110,"LondonBridge","Shirts",700)
+    );
+
+    public List<FinalCodingTest> findAll() {
+        return products;
+    }
+
+    public Optional<FinalCodingTest> findById(int id) {
+        return products.stream().filter(p -> p.getProductId() == id).findFirst();
+    }
+
+    public List<FinalCodingTest> findByType(String type) {
+        return products.stream().filter(p -> p.getProductType().equalsIgnoreCase(type)).toList();
+    }
+}

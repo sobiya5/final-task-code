@@ -1,0 +1,8 @@
+package com.sutherland.demo.service;
+
+public class FinalCodingTestService {
+
+    List<Product> getAllProducts();
+    Product getProductById(int id);
+    List<Product> getProductsByType(String type);
+}

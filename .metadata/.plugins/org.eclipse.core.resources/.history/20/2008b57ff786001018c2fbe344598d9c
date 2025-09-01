@@ -1,0 +1,30 @@
+package com.sutherland.demo.service;
+
+import com.sutherland.demo.model.FinalCodingTest;
+import com.sutherland.demo.repo.FinalCodingTestRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class FinalCodingTestServiceImpl implements FinalCodingTestService {
+
+    @Autowired
+    private FinalCodingTestRepository repository;
+
+    @Override
+    public List<FinalCodingTest> getAllProducts() {
+        return repository.findAll();
+    }
+
+    @Override
+    public FinalCodingTest getProductById(int id) {
+        return repository.findById(id).orElse(null);
+    }
+
+    @Override
+    public List<FinalCodingTest> getProductsByType(String type) {
+        return repository.findByType(type);
+    }
+}

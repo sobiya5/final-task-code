@@ -1,0 +1,23 @@
+package com.sutherland.demo.service;
+
+@Service
+public interface FinalCodingTestServiceImpl {
+
+@Autowired
+    private ProductRepository repository;
+
+    @Override
+    public List<Product> getAllProducts() {
+        return repository.findAll();
+    }
+
+    @Override
+    public Product getProductById(int id) {
+        return repository.findById(id).orElse(null);
+    }
+
+    @Override
+    public List<Product> getProductsByType(String type) {
+        return repository.findByType(type);
+    }
+}
